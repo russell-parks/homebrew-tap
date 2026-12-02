@@ -9,6 +9,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: brew-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 defaults:
   run:
     shell: bash -xeuo pipefail {0}
