@@ -39,7 +39,11 @@ jobs:
           pins.sort(key=lambda p: tuple(map(int, p.stem.split("@")[1].split("."))), reverse=True)
           formulas = [Path("Formula/codex-fork.rb"), *pins[:3]]
           platforms = [("macos-26", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
-          include = [{"formula": p.stem, "os": runner} for p in formulas for runner, target in platforms if target in p.read_text()]
+          include = []
+          for runner, target in platforms:
+              supported = [p.stem for p in formulas if target in p.read_text()]
+              if supported:
+                  include.append({"os": runner, "formulas": supported})
           if not include:
               raise RuntimeError("No published fork formulas selected")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
@@ -47,7 +51,7 @@ jobs:
           PYTHON
 
   prebuilt-install:
-    name: Install and test ${{ matrix.formula }} on ${{ matrix.os }}
+    name: Install and test fork formulas on ${{ matrix.os }}
     needs: prebuilt-matrix
     runs-on: ${{ matrix.os }}
     permissions:
@@ -57,18 +61,22 @@ jobs:
       matrix: ${{ fromJSON(needs.prebuilt-matrix.outputs.matrix) }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
-      FORMULA: ${{ matrix.formula }}
+      FORMULAS: ${{ join(matrix.formulas, ' ') }}
     steps:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@f8d4222eb633e65c2a0157383cf80861fc7fae7f # 2026.09.07.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Install prebuilt fork package
-        run: brew install --formula "russell-parks/tap/$FORMULA"
-
-      - name: Test packaged runtime
-        run: brew test "russell-parks/tap/$FORMULA"
+      - name: Install and test published fork packages
+        run: |
+          IFS=' ' read -r -a formulas <<< "$FORMULAS"
+          for formula in "${formulas[@]}"; do
+            echo "::group::Install and test $formula"
+            brew install --formula "russell-parks/tap/$formula"
+            brew test "russell-parks/tap/$formula"
+            echo "::endgroup::"
+          done
 
   test-bot:
     strategy:
