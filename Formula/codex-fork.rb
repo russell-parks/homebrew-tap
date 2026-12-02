@@ -3,6 +3,12 @@ class CodexFork < Formula
   homepage "https://github.com/russell-parks/codex"
   license "Apache-2.0"
 
+  livecheck do
+    skip "Fork builds are updated manually"
+  end
+
+  keg_only "it shares the codex command with the upstream Codex cask"
+
   on_macos do
     on_arm do
       url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.1/codex-package-aarch64-apple-darwin.tar.gz"
@@ -10,6 +16,7 @@ class CodexFork < Formula
     end
     on_intel do
       url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.1/codex-package-x86_64-apple-darwin.tar.gz"
+      version "0.167.1"
       sha256 "fcb15c44bd9b71df581b3519e5a6c98892cc1454261dbe602853f880f0945a02"
     end
   end
@@ -21,15 +28,10 @@ class CodexFork < Formula
     end
     on_intel do
       url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      version "0.167.1"
       sha256 "66de478b9afadd5d2d60c94daf4259421d31794553d7fbff11bd2d88f1e0bb02"
     end
   end
-
-  livecheck do
-    skip "Fork builds are updated manually"
-  end
-
-  keg_only "it shares the codex command with the upstream Codex cask"
 
   def install
     libexec.install "bin", "codex-package.json", "codex-path", "codex-resources"
