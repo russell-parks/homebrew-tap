@@ -34,7 +34,7 @@ jobs:
           pins = list(Path("Formula").glob("codex-fork@*.rb"))
           pins.sort(key=lambda p: tuple(map(int, p.stem.split("@")[1].split("."))), reverse=True)
           formulas = [Path("Formula/codex-fork.rb"), *pins[:3]]
-          platforms = [("macos-15", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
+          platforms = [("macos-26", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
           include = [{"formula": p.stem, "os": runner} for p in formulas for runner, target in platforms if target in p.read_text()]
           if not include:
               raise RuntimeError("No published fork formulas selected")
