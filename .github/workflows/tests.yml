@@ -14,19 +14,43 @@ defaults:
     shell: bash -xeuo pipefail {0}
 
 jobs:
+  prebuilt-matrix:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - id: matrix
+        name: Select latest default and three minor-series formulas
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+          pins = list(Path("Formula").glob("codex-fork@*.rb"))
+          pins.sort(key=lambda p: tuple(map(int, p.stem.split("@")[1].split("."))), reverse=True)
+          formulas = [Path("Formula/codex-fork.rb"), *pins[:3]]
+          platforms = [("macos-15", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
+          include = [{"formula": p.stem, "os": runner} for p in formulas for runner, target in platforms if target in p.read_text()]
+          if not include:
+              raise RuntimeError("No published fork formulas selected")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("matrix=" + json.dumps({"include": include}, separators=(",", ":")) + "\n")
+          PYTHON
+
   prebuilt-install:
-    name: Install and test ${{ matrix.formula }}
-    runs-on: macos-15
+    name: Install and test ${{ matrix.formula }} on ${{ matrix.os }}
+    needs: prebuilt-matrix
+    runs-on: ${{ matrix.os }}
     permissions:
       contents: read
     strategy:
       fail-fast: false
-      matrix:
-        formula:
-          - codex-fork
-          - codex-fork@0.165
-          - codex-fork@0.166
-          - codex-fork@0.167
+      matrix: ${{ fromJSON(needs.prebuilt-matrix.outputs.matrix) }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       FORMULA: ${{ matrix.formula }}
