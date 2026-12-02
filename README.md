@@ -6,8 +6,8 @@ Prebuilt macOS and Linux packages (arm64 and x86_64) of [russell-parks/codex](ht
 
 | Formula | Version |
 | --- | --- |
-| `codex-fork` | 0.167.1 (latest published fork) |
-| `codex-fork@0.167` | 0.167.1 |
+| `codex-fork` | 0.167.2 (latest published fork) |
+| `codex-fork@0.167` | 0.167.2 |
 | `codex-fork@0.166` | 0.166.0 |
 | `codex-fork@0.165` | 0.165.0 |
 | `codex-fork@0.163` | 0.163.0 |
