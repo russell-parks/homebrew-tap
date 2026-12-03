@@ -1,14 +1,33 @@
 class CodexForkAT0167 < Formula
   desc "Codex CLI with Russell Parks' worktree, authentication, and telemetry patches"
   homepage "https://github.com/russell-parks/codex"
-  url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.0/codex-package-aarch64-apple-darwin.tar.gz"
-  sha256 "671bea18eaa0ee2f851473eb71dd483d079deb67b20505719798bff17414f425"
   license "Apache-2.0"
 
   keg_only :versioned_formula
 
-  depends_on arch: :arm64
-  depends_on :macos
+  on_macos do
+    on_arm do
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.2/codex-package-aarch64-apple-darwin.tar.gz"
+      sha256 "f5308307097fd55bd72b102b87c04fb2e1c01b4a89cabe101f3e35792cdbfb3d"
+    end
+    on_intel do
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.2/codex-package-x86_64-apple-darwin.tar.gz"
+      version "0.167.2"
+      sha256 "9c03317e1a522d106a296c431c9f6f96a82fdfbb4790d399af692757c46b8056"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.2/codex-package-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "e1f04a879db3eebe71ab8b171ef3a213d02dc1e7680977ebc6d5f8a629434fe1"
+    end
+    on_intel do
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.167.2/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      version "0.167.2"
+      sha256 "d76c4f3dcf0de057950887b5b51af1af94f89431cdfbc354e7f8821e4726d57f"
+    end
+  end
 
   def install
     libexec.install "bin", "codex-package.json", "codex-path", "codex-resources"

@@ -2,16 +2,21 @@
 
 ## Codex fork
 
-Prebuilt macOS arm64 packages of [russell-parks/codex](https://github.com/russell-parks/codex), including reusable named worktrees, external account recovery, the SQLite log-sink workaround, and local telemetry.
+Prebuilt macOS and Linux packages (arm64 and x86_64) of [russell-parks/codex](https://github.com/russell-parks/codex), including reusable named worktrees, external account recovery, the SQLite log-sink workaround, and local telemetry.
 
 | Formula | Version |
 | --- | --- |
-| `codex-fork` | 0.167.0 (latest published fork) |
-| `codex-fork@0.167` | 0.167.0 |
+| `codex-fork` | 0.172.0 (latest published fork) |
+| `codex-fork@0.172` | 0.172.0 |
+| `codex-fork@0.171` | 0.171.0 |
+| `codex-fork@0.170` | 0.170.0 |
+| `codex-fork@0.169` | 0.169.1 |
+| `codex-fork@0.168` | 0.168.0 |
+| `codex-fork@0.167` | 0.167.2 |
 | `codex-fork@0.166` | 0.166.0 |
 | `codex-fork@0.165` | 0.165.0 |
-| `codex-fork@0.162` | 0.162.1 |
 | `codex-fork@0.163` | 0.163.0 |
+| `codex-fork@0.162` | 0.162.1 |
 
 Install the default fork build:
 
@@ -30,21 +35,21 @@ All formulae are keg-only, so installation preserves any existing upstream Codex
 Install and run a specific release:
 
 ```sh
-brew install russell-parks/tap/codex-fork@0.167
-"$(brew --prefix russell-parks/tap/codex-fork@0.167)/bin/codex" --version
+brew install russell-parks/tap/codex-fork@0.172
+"$(brew --prefix russell-parks/tap/codex-fork@0.172)/bin/codex" --version
 
-brew install russell-parks/tap/codex-fork@0.166
-"$(brew --prefix russell-parks/tap/codex-fork@0.166)/bin/codex" --version
+brew install russell-parks/tap/codex-fork@0.171
+"$(brew --prefix russell-parks/tap/codex-fork@0.171)/bin/codex" --version
 
-brew install russell-parks/tap/codex-fork@0.165
-"$(brew --prefix russell-parks/tap/codex-fork@0.165)/bin/codex" --version
+brew install russell-parks/tap/codex-fork@0.170
+"$(brew --prefix russell-parks/tap/codex-fork@0.170)/bin/codex" --version
 ```
 
 The versioned formulae can coexist. Their runtime helpers and resources stay together under each formula's `libexec` directory. Each recipe pins a SHA-256 checksum of its fork release archive.
 
-Formula installation and runtime checks run on GitHub-hosted Apple Silicon runners using these prebuilt release archives. No local compilation is needed.
+Formula installation and runtime checks run on native GitHub-hosted macOS and Linux runners using these prebuilt release archives. No local compilation is needed.
 
-The current archives support Apple Silicon Macs. Release provenance and checksums accompany the assets in the fork repository's GitHub releases.
+New releases support Apple Silicon and Intel Macs, plus Linux arm64 and x86_64. Older pinned formulas retain their original platform support. Release provenance and checksums accompany the assets in the fork repository's GitHub releases.
 
 ## Documentation
 
