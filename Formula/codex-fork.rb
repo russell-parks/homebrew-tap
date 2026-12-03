@@ -11,25 +11,25 @@ class CodexFork < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/russell-parks/codex/releases/download/fork-v0.168.0/codex-package-aarch64-apple-darwin.tar.gz"
-      sha256 "12213e8c0188dec91d645f148340d159af2a9c8cb105da903f9d200d250c1304"
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.169.0/codex-package-aarch64-apple-darwin.tar.gz"
+      sha256 "05abef59d58d8215468c80f1b8619f240178ec3d98547f35b68c4c102ecba077"
     end
     on_intel do
-      url "https://github.com/russell-parks/codex/releases/download/fork-v0.168.0/codex-package-x86_64-apple-darwin.tar.gz"
-      version "0.168.0"
-      sha256 "1af6b9d1e633ecc680963607d7c4d65b17739e44c02957ab803314c9a69de9ca"
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.169.0/codex-package-x86_64-apple-darwin.tar.gz"
+      version "0.169.0"
+      sha256 "f5bd3ebc1ba87b1b250f31dc11d101703a0dbdb92ca9030941b575db53343d98"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/russell-parks/codex/releases/download/fork-v0.168.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "930a6d7342ecbd80cc7dbc015064c0599f070074baca4c539127d3a2144449a2"
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.169.0/codex-package-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "81cdd0b8dd3b825dbae7decb38f66f99dbdfe51072a2724f107d7f3899cc12cf"
     end
     on_intel do
-      url "https://github.com/russell-parks/codex/releases/download/fork-v0.168.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
-      version "0.168.0"
-      sha256 "bb7edb1860b02744e42dd7aa0cbd8d8a5462cfddb6bde55411301bfa2172ab93"
+      url "https://github.com/russell-parks/codex/releases/download/fork-v0.169.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      version "0.169.0"
+      sha256 "460aaba24badd060fb1f255722a61a2ea0d04201586208e1da1aff15971d7d44"
     end
   end
 
