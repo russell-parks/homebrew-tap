@@ -37,7 +37,7 @@ def validate_release(release, sha):
 def render(sha, version, runtime_version, assets, run_url):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?", runtime_version):
         raise RuntimeError("Unexpected runtime version")
-    lines = [f"# Integration source: {sha}", f"# Verified GitHub build: {run_url}", "class CodexATLatest < Formula", '  desc "Codex CLI from the verified fork integration branch"', f'  homepage "https://github.com/{REPO}"', f'  version "{version}"', '  license "Apache-2.0"', '', '  livecheck do', '    skip "Promoted from verified integration builds by GitHub Actions"', '  end', '', '  keg_only "it shares the codex command with the stable fork and upstream cask"', '']
+    lines = [f"# Integration source: {sha}", f"# Verified GitHub build: {run_url}", "class CodexLatest < Formula", '  desc "Codex CLI from the verified fork integration branch"', f'  homepage "https://github.com/{REPO}"', f'  version "{version}"', '  license "Apache-2.0"', '', '  livecheck do', '    skip "Promoted from verified integration builds by GitHub Actions"', '  end', '', '  keg_only "it shares the codex command with the stable fork and upstream cask"', '']
     for system in ("macos", "linux"):
         lines.append(f"  on_{system} do")
         for platform, arch, target in PLATFORMS:
@@ -83,7 +83,7 @@ def main():
     version = datetime.fromisoformat(build["created_at"].replace("Z", "+00:00")).strftime("%Y%m%d.%H%M%S")
     text = render(sha, version, manifests[0]["version"], assets, build["html_url"])
     folder = Path("latest-candidate"); folder.mkdir(exist_ok=True)
-    (folder / "codex@latest.rb").write_text(text)
+    (folder / "codex-latest.rb").write_text(text)
     record = {"source_sha": sha, "version": version, "run_id": run_id, "release_tag": release["tag_name"], "tap_base": output("git", "rev-parse", "HEAD"), "formula_sha256": hashlib.sha256(text.encode()).hexdigest()}
     (folder / "promotion.json").write_text(json.dumps(record, indent=2) + "\n")
     print(json.dumps(record))

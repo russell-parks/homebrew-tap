@@ -1,6 +1,6 @@
 # Integration source: 7cdf02bb0118e0622d29504e30f8bb08ba829273
 # Verified GitHub build: https://github.com/russell-parks/codex/actions/runs/47217165738
-class CodexATLatest < Formula
+class CodexLatest < Formula
   desc "Codex CLI from the verified fork integration branch"
   homepage "https://github.com/russell-parks/codex"
   version "20261203.222522"

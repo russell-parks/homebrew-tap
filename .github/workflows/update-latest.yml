@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 -m unittest discover -s .github/scripts -p 'test_*.py'
           python3 .github/scripts/update-codex-latest.py
-          if cmp -s latest-candidate/codex@latest.rb Formula/codex@latest.rb; then
+          if cmp -s latest-candidate/codex-latest.rb Formula/codex-latest.rb; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -59,7 +59,7 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
-          cp latest-candidate/codex@latest.rb "$(brew --repository russell-parks/tap)/Formula/codex@latest.rb"
+          cp latest-candidate/codex-latest.rb "$(brew --repository russell-parks/tap)/Formula/codex-latest.rb"
           brew audit --strict russell-parks/tap/codex@latest
           brew install --formula russell-parks/tap/codex@latest
           brew test russell-parks/tap/codex@latest
@@ -88,12 +88,12 @@ jobs:
           current = json.loads(subprocess.check_output(['gh', 'api', 'repos/russell-parks/codex/branches/integration/latest']))['commit']['sha']
           assert current == record['source_sha'], 'Integration changed during tests; a later promotion must verify it'
           assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == record['tap_base'], 'Tap changed during tests; rerun against its current main'
-          text = Path('latest-candidate/codex@latest.rb').read_bytes()
+          text = Path('latest-candidate/codex-latest.rb').read_bytes()
           assert hashlib.sha256(text).hexdigest() == record['formula_sha256']
-          Path('Formula/codex@latest.rb').write_bytes(text)
+          Path('Formula/codex-latest.rb').write_bytes(text)
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Formula/codex@latest.rb
+          git add Formula/codex-latest.rb
           git commit -m 'chore(codex): promote verified integration snapshot'
           git push origin HEAD:main

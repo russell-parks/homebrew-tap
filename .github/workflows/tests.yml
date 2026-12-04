@@ -39,11 +39,11 @@ jobs:
           from pathlib import Path
           pins = list(Path("Formula").glob("codex-fork@*.rb"))
           pins.sort(key=lambda p: tuple(map(int, p.stem.split("@")[1].split("."))), reverse=True)
-          formulas = [Path("Formula/codex@latest.rb"), Path("Formula/codex-fork.rb"), *pins[:3]]
+          formulas = [Path("Formula/codex-latest.rb"), Path("Formula/codex-fork.rb"), *pins[:3]]
           platforms = [("macos-15", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
           include = []
           for runner, target in platforms:
-              supported = [p.stem for p in formulas if target in p.read_text()]
+              supported = ["codex@latest" if p.stem == "codex-latest" else p.stem for p in formulas if target in p.read_text()]
               if supported:
                   include.append({"os": runner, "formulas": supported})
           if not include:
