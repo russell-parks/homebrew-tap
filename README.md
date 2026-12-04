@@ -6,6 +6,7 @@ Prebuilt macOS and Linux packages (arm64 and x86_64) of [russell-parks/codex](ht
 
 | Formula | Version |
 | --- | --- |
+| `codex@latest` | Latest verified `integration/latest` snapshot |
 | `codex-fork` | 0.172.0 (latest published fork) |
 | `codex-fork@0.172` | 0.172.0 |
 | `codex-fork@0.171` | 0.171.0 |
@@ -28,6 +29,16 @@ codex --version
 ```
 
 For an existing installation, run `brew update` followed by `brew upgrade russell-parks/tap/codex-fork`.
+
+Install the integration channel:
+
+```sh
+brew install russell-parks/tap/codex@latest
+export PATH="$(brew --prefix russell-parks/tap/codex@latest)/bin:$PATH"
+codex --version
+```
+
+`codex@latest` pins immutable fork packages built from one `integration/latest` commit. Its formula version records the build's UTC timestamp; the CLI reports its source version. GitHub Actions checks for a published snapshot twice an hour and promotes it only after all six native build checks and the four Homebrew platform installation tests pass. The promotion workflow can also be dispatched manually. The stable `codex-fork` channel continues to follow tagged releases.
 
 Add the `export PATH` line to your shell configuration to keep that selection.
 All formulae are keg-only, so installation preserves any existing upstream Codex command.

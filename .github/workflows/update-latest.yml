@@ -1,0 +1,99 @@
+name: Promote verified codex integration
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-codex-latest
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.candidate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Resolve verified integration packages
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
+          python3 .github/scripts/update-codex-latest.py
+          if cmp -s latest-candidate/codex@latest.rb Formula/codex@latest.rb; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        if: steps.candidate.outputs.changed == 'true'
+        with:
+          name: codex-latest-candidate
+          path: latest-candidate/*
+          retention-days: 7
+
+  native-install:
+    needs: candidate
+    if: needs.candidate.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - uses: Homebrew/actions/setup-homebrew@f8d4222eb633e65c2a0157383cf80861fc7fae7f
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: codex-latest-candidate
+          path: latest-candidate
+      - name: Audit, install and smoke-test immutable prebuilt packages
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          cp latest-candidate/codex@latest.rb "$(brew --repository russell-parks/tap)/Formula/codex@latest.rb"
+          brew audit --strict russell-parks/tap/codex@latest
+          brew install --formula russell-parks/tap/codex@latest
+          brew test russell-parks/tap/codex@latest
+
+  promote:
+    needs: [candidate, native-install]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: main
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: codex-latest-candidate
+          path: latest-candidate
+      - name: Promote only the tested current integration snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          record = json.loads(Path('latest-candidate/promotion.json').read_text())
+          current = json.loads(subprocess.check_output(['gh', 'api', 'repos/russell-parks/codex/branches/integration/latest']))['commit']['sha']
+          assert current == record['source_sha'], 'Integration changed during tests; a later promotion must verify it'
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == record['tap_base'], 'Tap changed during tests; rerun against its current main'
+          text = Path('latest-candidate/codex@latest.rb').read_bytes()
+          assert hashlib.sha256(text).hexdigest() == record['formula_sha256']
+          Path('Formula/codex@latest.rb').write_bytes(text)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Formula/codex@latest.rb
+          git commit -m 'chore(codex): promote verified integration snapshot'
+          git push origin HEAD:main
