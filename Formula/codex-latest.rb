@@ -1,9 +1,9 @@
-# Integration source: 7cdf02bb0118e0622d29504e30f8bb08ba829273
-# Verified GitHub build: https://github.com/russell-parks/codex/actions/runs/47217165738
+# Integration source: 870eaf694bafd3bca61b0de2515d2f0088146327
+# Verified GitHub build: https://github.com/russell-parks/codex/actions/runs/47479652161
 class CodexLatest < Formula
   desc "Codex CLI from the verified fork integration branch"
   homepage "https://github.com/russell-parks/codex"
-  version "20261203.222522"
+  version "20261205.043737"
   license "Apache-2.0"
 
   livecheck do
@@ -14,23 +14,23 @@ class CodexLatest < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/russell-parks/codex/releases/download/integration-7cdf02bb0118e0622d29504e30f8bb08ba829273/codex-package-aarch64-apple-darwin.tar.gz"
-      sha256 "c20f705ca24230f4317272479b1eff3173ee58f4c3ffdd9743b6d9a88a7eba2b"
+      url "https://github.com/russell-parks/codex/releases/download/integration-870eaf694bafd3bca61b0de2515d2f0088146327/codex-package-aarch64-apple-darwin.tar.gz"
+      sha256 "93e843c4247301f9bc4329c2f49d83c35ae9772530096f0930b91a91218ea69a"
     end
     on_intel do
-      url "https://github.com/russell-parks/codex/releases/download/integration-7cdf02bb0118e0622d29504e30f8bb08ba829273/codex-package-x86_64-apple-darwin.tar.gz"
-      sha256 "608bb10aa1196caaa825224c9e484b57a135998a8996f264850dbf9efdbc6248"
+      url "https://github.com/russell-parks/codex/releases/download/integration-870eaf694bafd3bca61b0de2515d2f0088146327/codex-package-x86_64-apple-darwin.tar.gz"
+      sha256 "ca4d0c4660f01b06dd8b5efac6c4e285ad978f087cc1d0ea0d7dd61684f71fb0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/russell-parks/codex/releases/download/integration-7cdf02bb0118e0622d29504e30f8bb08ba829273/codex-package-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "fccd53cc0964809f7015e7bb7134eb500cdfeacfe6f3586f9c92c5e46f878b9d"
+      url "https://github.com/russell-parks/codex/releases/download/integration-870eaf694bafd3bca61b0de2515d2f0088146327/codex-package-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "ddeb9ce92e2bf2af3f53c66d43bcb06ba74f2232f67736721b99801e30a4c352"
     end
     on_intel do
-      url "https://github.com/russell-parks/codex/releases/download/integration-7cdf02bb0118e0622d29504e30f8bb08ba829273/codex-package-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "41e4bea77d4cab982e1d4436266bc9809e93fd47d0b7684d0b60c4bf52dc01f8"
+      url "https://github.com/russell-parks/codex/releases/download/integration-870eaf694bafd3bca61b0de2515d2f0088146327/codex-package-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ad2705154eaba83558857b94e9b528be222ed44698b6cb6d4274da45edfecdb8"
     end
   end
 
