@@ -21,6 +21,15 @@ def api(path):
     return json.loads(output("gh", "api", f"repos/{REPO}/{path}"))
 
 
+def published_snapshot(sha):
+    result = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/integration-{sha}"], capture_output=True, text=True)
+    if result.returncode:
+        if "(HTTP 404)" in result.stderr:
+            return None
+        raise RuntimeError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
 def validate_release(release, sha):
     if not re.fullmatch(r"[a-f0-9]{40}", sha) or release["tag_name"] != "integration-" + sha or release["target_commitish"] != sha or release["draft"] or not release["prerelease"]:
         raise RuntimeError("Published integration release does not match the branch SHA")
@@ -51,7 +60,12 @@ def render(sha, version, runtime_version, assets, run_url):
 
 def main():
     sha = api("branches/integration/latest")["commit"]["sha"]
-    release = api("releases/tags/integration-" + sha)
+    release = published_snapshot(sha)
+    if release is None:
+        for name in ("codex-latest.rb", "promotion.json"):
+            (Path("latest-candidate") / name).unlink(missing_ok=True)
+        print("Waiting for verified integration snapshot " + sha + "; keeping the installed formula")
+        return
     assets = validate_release(release, sha)
     tag = api("git/ref/tags/integration-" + sha)["object"]
     if tag != {"sha": sha, "type": "commit", "url": f"https://api.github.com/repos/{REPO}/git/commits/{sha}"}:

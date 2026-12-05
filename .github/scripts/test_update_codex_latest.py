@@ -3,7 +3,9 @@
 import copy
 import importlib.util
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("update_latest", Path(__file__).with_name("update-codex-latest.py"))
 latest = importlib.util.module_from_spec(spec)
@@ -37,6 +39,23 @@ class IntegrationFormulaTests(unittest.TestCase):
         self.release["assets"].pop()
         with self.assertRaises(KeyError):
             latest.validate_release(self.release, self.sha)
+
+    def test_unpublished_current_commit_waits_without_a_promotion(self):
+        response = SimpleNamespace(returncode=1, stderr="gh: Not Found (HTTP 404)", stdout="")
+        with patch.object(latest.subprocess, "run", return_value=response):
+            self.assertIsNone(latest.published_snapshot(self.sha))
+
+    def test_server_and_permission_errors_are_not_treated_as_pending_builds(self):
+        for status in (403, 500, 502):
+            response = SimpleNamespace(returncode=1, stderr=f"gh: Request failed (HTTP {status})", stdout="")
+            with self.subTest(status=status), patch.object(latest.subprocess, "run", return_value=response), self.assertRaises(RuntimeError):
+                latest.published_snapshot(self.sha)
+
+    def test_published_snapshot_is_returned_for_provenance_validation(self):
+        import json
+        response = SimpleNamespace(returncode=0, stderr="", stdout=json.dumps(self.release))
+        with patch.object(latest.subprocess, "run", return_value=response):
+            self.assertEqual(latest.published_snapshot(self.sha), self.release)
 
 
 if __name__ == "__main__":

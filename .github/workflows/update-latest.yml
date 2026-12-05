@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 -m unittest discover -s .github/scripts -p 'test_*.py'
           python3 .github/scripts/update-codex-latest.py
-          if cmp -s latest-candidate/codex-latest.rb Formula/codex-latest.rb; then
+          if [[ ! -f latest-candidate/codex-latest.rb ]] || cmp -s latest-candidate/codex-latest.rb Formula/codex-latest.rb; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
