@@ -42,6 +42,8 @@ codex --version
 
 `codex@latest` is an alias for the `codex-latest` formula. It pins immutable fork packages built from one `integration/latest` commit. Its formula version records the build's UTC timestamp; the CLI reports its source version. GitHub Actions checks for a published snapshot twice an hour and promotes it only after all six native build checks and the four Homebrew platform installation tests pass. The promotion workflow can also be dispatched manually. The stable `codex-fork` channel continues to follow tagged releases.
 
+While a newer integration commit is building, the formula keeps the previous verified snapshot. Promotion resumes when the new snapshot has been published.
+
 Add the `export PATH` line to your shell configuration to keep that selection.
 All formulae are keg-only, so installation preserves any existing upstream Codex command.
 
