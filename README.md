@@ -7,7 +7,8 @@ Prebuilt macOS and Linux packages (arm64 and x86_64) of [russell-parks/codex](ht
 | Formula | Version |
 | --- | --- |
 | `codex@latest` | Latest verified `integration/latest` snapshot |
-| `codex-fork` | 0.173.0 (latest published fork) |
+| `codex-fork` | 0.174.0 (latest published fork) |
+| `codex-fork@0.174` | 0.174.0 |
 | `codex-fork@0.173` | 0.173.0 |
 | `codex-fork@0.172` | 0.172.0 |
 | `codex-fork@0.171` | 0.171.0 |
@@ -47,14 +48,14 @@ All formulae are keg-only, so installation preserves any existing upstream Codex
 Install and run a specific release:
 
 ```sh
+brew install russell-parks/tap/codex-fork@0.174
+"$(brew --prefix russell-parks/tap/codex-fork@0.174)/bin/codex" --version
+
 brew install russell-parks/tap/codex-fork@0.173
 "$(brew --prefix russell-parks/tap/codex-fork@0.173)/bin/codex" --version
 
 brew install russell-parks/tap/codex-fork@0.172
 "$(brew --prefix russell-parks/tap/codex-fork@0.172)/bin/codex" --version
-
-brew install russell-parks/tap/codex-fork@0.171
-"$(brew --prefix russell-parks/tap/codex-fork@0.171)/bin/codex" --version
 ```
 
 The versioned formulae can coexist. Their runtime helpers and resources stay together under each formula's `libexec` directory. Each recipe pins a SHA-256 checksum of its fork release archive.
