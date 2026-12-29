@@ -54,7 +54,7 @@ def render(sha, version, runtime_version, assets, run_url):
                 asset = assets[f"codex-package-{target}.tar.gz"]
                 lines += [f"    on_{arch} do", f'      url "{asset["browser_download_url"]}"', f'      sha256 "{asset["digest"][7:]}"', "    end"]
         lines += ["  end", ""]
-    lines += ['  def install', '    libexec.install "bin", "codex-package.json", "codex-path", "codex-resources"', '    bin.write_exec_script libexec/"bin/codex"', '  end', '', '  test do', f'    assert_match "codex-cli {runtime_version}", shell_output("#{{bin}}/codex --version")', '    assert_match "--worktree-name", shell_output("#{bin}/codex --help")', '    assert_match "telemetry", shell_output("#{bin}/codex telemetry --help")', '    assert_path_exists libexec/"codex-package.json"', '    assert_path_exists libexec/"bin/codex-code-mode-host"', '    assert_predicate libexec/"codex-path/rg", :executable?', '  end', 'end']
+    lines += ['  def install', '    libexec.install "bin", "codex-package.json", "codex-path", "codex-resources"', '    bin.write_exec_script libexec/"bin/codex"', '  end', '', '  test do', '    output = shell_output("#{bin}/codex --version")', f'    assert_match "codex-cli {runtime_version}", output', '    assert_match "--worktree-name", shell_output("#{bin}/codex --help")', '    assert_match "telemetry", shell_output("#{bin}/codex telemetry --help")', '    assert_path_exists libexec/"codex-package.json"', '    assert_path_exists libexec/"bin/codex-code-mode-host"', '    assert_predicate libexec/"codex-path/rg", :executable?', '  end', 'end']
     return "\n".join(lines) + "\n"
 
 
