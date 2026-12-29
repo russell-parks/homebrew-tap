@@ -37,9 +37,9 @@ jobs:
           import json
           import os
           from pathlib import Path
-          pins = list(Path("Formula").glob("codex-fork@*.rb"))
+          pins = list(Path("Formula").glob("codex@*.rb"))
           pins.sort(key=lambda p: tuple(map(int, p.stem.split("@")[1].split("."))), reverse=True)
-          formulas = [Path("Formula/codex-latest.rb"), Path("Formula/codex-fork.rb"), *pins[:3]]
+          formulas = [Path("Formula/codex-latest.rb"), Path("Formula/codex.rb"), *pins[:3]]
           platforms = [("macos-15", "aarch64-apple-darwin"), ("macos-15-intel", "x86_64-apple-darwin"), ("ubuntu-24.04", "x86_64-unknown-linux-musl"), ("ubuntu-24.04-arm", "aarch64-unknown-linux-musl")]
           include = []
           for runner, target in platforms:
@@ -77,6 +77,9 @@ jobs:
             echo "::group::Install and test $formula"
             brew install --formula "russell-parks/tap/$formula"
             brew test "russell-parks/tap/$formula"
+            if [[ "$formula" == codex ]]; then
+              test "$(brew --prefix)/bin/codex" -ef "$(brew --prefix russell-parks/tap/codex)/bin/codex"
+            fi
             echo "::endgroup::"
           done
 

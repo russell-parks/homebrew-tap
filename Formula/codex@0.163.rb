@@ -1,4 +1,4 @@
-class CodexForkAT0163 < Formula
+class CodexAT0163 < Formula
   desc "Codex CLI with Russell Parks' worktree, authentication, and telemetry patches"
   homepage "https://github.com/russell-parks/codex"
   url "https://github.com/russell-parks/codex/releases/download/fork-v0.163.0/codex-package-aarch64-apple-darwin.tar.gz"

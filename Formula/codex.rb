@@ -1,9 +1,11 @@
-class CodexForkAT0174 < Formula
+class Codex < Formula
   desc "Codex CLI with Russell Parks' worktree, authentication, and telemetry patches"
   homepage "https://github.com/russell-parks/codex"
   license "Apache-2.0"
 
-  keg_only :versioned_formula
+  livecheck do
+    skip "Fork builds are updated manually"
+  end
 
   on_macos do
     on_arm do
