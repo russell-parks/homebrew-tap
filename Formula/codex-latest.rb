@@ -40,7 +40,8 @@ class CodexLatest < Formula
   end
 
   test do
-    assert_match "codex-cli 0.174.0+fork.7dcf6e0bb9bc6066a04efd6bb4eeb47ecf2bf608", shell_output("#{bin}/codex --version")
+    output = shell_output("#{bin}/codex --version")
+    assert_match "codex-cli 0.174.0+fork.7dcf6e0bb9bc6066a04efd6bb4eeb47ecf2bf608", output
     assert_match "--worktree-name", shell_output("#{bin}/codex --help")
     assert_match "telemetry", shell_output("#{bin}/codex telemetry --help")
     assert_path_exists libexec/"codex-package.json"

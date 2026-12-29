@@ -1,4 +1,4 @@
-class CodexForkAT0172 < Formula
+class CodexAT0172 < Formula
   desc "Codex CLI with Russell Parks' worktree, authentication, and telemetry patches"
   homepage "https://github.com/russell-parks/codex"
   license "Apache-2.0"

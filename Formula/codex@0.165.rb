@@ -1,8 +1,8 @@
-class CodexForkAT0162 < Formula
+class CodexAT0165 < Formula
   desc "Codex CLI with Russell Parks' worktree, authentication, and telemetry patches"
   homepage "https://github.com/russell-parks/codex"
-  url "https://github.com/russell-parks/codex/releases/download/fork-v0.162.1/codex-package-aarch64-apple-darwin.tar.gz"
-  sha256 "9e94de95dabfd881ba34d6f6cbf013b3418bfe92bc9c13a77aac9ad51d8150fc"
+  url "https://github.com/russell-parks/codex/releases/download/fork-v0.165.0/codex-package-aarch64-apple-darwin.tar.gz"
+  sha256 "f1695f3140d3923d90467d5cbdca2edc2d52ebcf0416192fcad1b361997eb7a2"
   license "Apache-2.0"
 
   keg_only :versioned_formula
